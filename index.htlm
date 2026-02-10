@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esencia Bali 2026 - Transformación en 10 Días</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 30px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 30px;
+            background: linear-gradient(135deg, #1a472a 0%, #2d7a5f 50%, #1e5f4a 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+        
+        .hero .emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero .subheading {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero .tagline {
+            font-size: 20px;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .opening-story {
+            background: #fff5f0;
+            padding: 45px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 6px solid #2d7a5f;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .opening-story p {
+            margin-bottom: 15px;
+        }
+        
+        .opening-story strong {
+            color: #2d7a5f;
+        }
+        
+        .problem-section {
+            background: #ffe8e0;
+            padding: 50px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 6px solid #d4756b;
+        }
+        
+        .problem-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #d4756b;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .problem-list {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .problem-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+        
+        .problem-item::before {
+            content: '✗';
+            color: #d4756b;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .solution-section {
+            background: linear-gradient(135deg, #1a472a 0%, #2d7a5f 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .solution-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .solution-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .solution-card .emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .solution-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .solution-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        .itinerary-section {
+            margin-bottom: 50px;
+        }
+        
+        .itinerary-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #2d7a5f;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .itinerary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .day {
+            background: white;
+            border-left: 5px solid #2d7a5f;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .day-number {
+            display: inline-block;
+            background: #2d7a5f;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .day-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d7a5f;
+            margin-bottom: 12px;
+        }
+        
+        .day-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .highlights-section {
+            background: #f0f7f4;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .highlights-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #2d7a5f;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .highlights-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .highlight-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        
+        .highlight-item::before {
+            content: '✓';
+            color: #2d7a5f;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .highlight-item p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .rosa-section {
+            background: #f5f5f5;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 6px solid #2d7a5f;
+        }
+        
+        .rosa-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #2d7a5f;
+            margin-bottom: 15px;
+        }
+        
+        .rosa-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        
+        .rosa-quote {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+            font-style: italic;
+            color: #666;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        
+        .pricing-section {
+            background: linear-gradient(135deg, #1a472a 0%, #2d7a5f 50%, #1e5f4a 100%);
+            color: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(26, 71, 42, 0.3);
+        }
+        
+        .pricing-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+        
+        .price-display {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .price-amount {
+            font-size: 72px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .price-detail {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+        
+        .price-breakdown {
+            font-size: 17px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .what-includes {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        
+        .what-includes h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .includes-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+        
+        .include-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        
+        .include-item::before {
+            content: '✓';
+            color: #4caf50;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .include-item p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .not-includes {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 15px;
+            opacity: 0.95;
+        }
+        
+        .payment-plan {
+            background: #f0f7f4;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+        
+        .payment-plan h3 {
+            color: #2d7a5f;
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .payment-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        
+        .payment-step {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #2d7a5f;
+        }
+        
+        .payment-step .number {
+            display: inline-block;
+            background: #2d7a5f;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .payment-step p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .limited-spots {
+            background: #fff3e0;
+            border: 2px dashed #d4756b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #d4756b;
+        }
+        
+        .urgency-box {
+            background: #ff6b35;
+            border: 3px solid #ff8c42;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+        }
+        
+        .urgency-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .urgency-box p {
+            font-size: 18px;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .countdown {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff3e0;
+            margin-top: 15px;
+        }
+        
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, #1a472a 0%, #2d7a5f 100%);
+            color: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+        
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .cta-primary {
+            background: #ff6b35;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+        
+        .cta-primary:hover {
+            background: #ff8c42;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+        
+        .cta-secondary {
+            background: white;
+            color: #2d7a5f;
+            border: 2px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .cta-secondary:hover {
+            background: #f0f7f4;
+            transform: translateY(-3px);
+        }
+        
+        .contact-info {
+            margin-top: 35px;
+            font-size: 18px;
+        }
+        
+        .contact-info strong {
+            display: block;
+            margin: 10px 0;
+        }
+        
+        .final-note {
+            text-align: center;
+            padding: 40px;
+            font-size: 17px;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .final-note strong {
+            color: #2d7a5f;
+            font-size: 18px;
+        }
+        
+        .final-note p {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        
+        <div class="hero">
+            <div class="emoji">🌴✨</div>
+            <h1>BALI: TIERRA DE RITUALES</h1>
+            <div class="subheading">10 Días que Cambiarán tu Vida | Agosto 16-25</div>
+            <div class="tagline">"Quienes creen en la magia están destinados a encontrarla" - Roald Dahl</div>
+        </div>
+
+        <div class="opening-story">
+            <p>Hay un lugar en el mundo que parece haber sido tejido directamente desde los sueños. Un lugar donde la brisa huele a incienso y flores, donde los días parecen más largos porque el tiempo se mide en atardeceres y sonrisas.</p>
+            <p>Ese lugar es <strong>Bali</strong>.</p>
+            <p>Pero aquí está lo que nadie te cuenta: <strong>Bali no es un destino. Es un espejo</strong>. Un lugar donde descubrirás quién eres realmente cuando dejas de lado lo que el mundo espera de ti.</p>
+            <p>Durante 10 días, dejarás a un lado la rutina, el estrés y las expectativas. Participarás en rituales sagrados de purificación, caminarás entre arrozales patrimonio de la UNESCO, visitarás templos ancestrales donde los dioses parecen estar en cada rincón. Y lo más importante: <strong>volverás a casa siendo OTRA PERSONA</strong>.</p>
+        </div>
+
+        <div class="problem-section">
+            <h2>El Verdadero Problema</h2>
+            <div class="problem-list">
+                <div class="problem-item">Llevas años SOÑANDO con viajar a Bali pero siempre hay una excusa: dinero, tiempo, miedo</div>
+                <div class="problem-item">Te sientes ATRAPADO en la rutina, sin respirar, sin espacio para ti</div>
+                <div class="problem-item">Los viajes normales te DECEPCIONAN: masas de turistas, fotos bonitas, cero transformación</div>
+                <div class="problem-item">Tienes MIEDO de viajar solo, pero más miedo aún de no vivir esta experiencia nunca</div>
+                <div class="problem-item">No sabes POR DÓNDE EMPEZAR: vuelos, hoteles, templos, cultura... demasiado</div>
+                <div class="problem-item">Crees que algo así es para "gente con dinero" y tú no puedes permitirlo</div>
+            </div>
+        </div>
+
+        <div class="solution-section">
+            <h2>La Solución: BALI: TIERRA DE RITUALES</h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="emoji">👥</div>
+                    <h3>Grupo Íntimo</h3>
+                    <p>Solo 6-10 personas. Sin masas. Conexión REAL. Amistades para la vida.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="emoji">🧘‍♀️</div>
+                    <h3>Transformación Garantizada</h3>
+                    <p>Rituales ancestrales, yoga, meditación, ceremonias privadas. Vuelves siendo OTRA.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="emoji">🛡️</div>
+                    <h3>Todo Organizado</h3>
+                    <p>Guía en español, hoteles boutique, traslados, todo planificado. Cero estrés.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="emoji">💰</div>
+                    <h3>Precio Irresistible</h3>
+                    <p>10 días completos en hoteles 3-4* con todas las experiencias... 1.895€.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="emoji">🌅</div>
+                    <h3>Experiencias Auténticas</h3>
+                    <p>Cascadas sagradas, templos UNESCO, playas vírgenes, relax absoluto en Amed.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="emoji">🫂</div>
+                    <h3>Acompañamiento 24/7</h3>
+                    <p>Rosa (terapeuta Ayurveda) te guía en cada paso. Nunca estás solo.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="itinerary-section">
+            <h2>Tu Viaje Día por Día</h2>
+            
+            <div class="itinerary-grid">
+                <div class="day">
+                    <div class="day-number">Día 1-4</div>
+                    <div class="day-title">Ubud: El Alma Cultural</div>
+                    <div class="day-content">Ritual purificación en cascadas sagradas. Mercados vibrantes, templos ancestrales, arrozales de ensueño. Masaje balinés 60min. Momento de conexión profunda.</div>
+                </div>
+
+                <div class="day">
+                    <div class="day-number">Día 5</div>
+                    <div class="day-title">Bali Arqueológico</div>
+                    <div class="day-content">Templos del S.XII: Gunung Kawi, Pura Tirta Empul (patrimonio UNESCO). Segundo ritual purificación. Energía pura, historia viva.</div>
+                </div>
+
+                <div class="day">
+                    <div class="day-number">Día 6</div>
+                    <div class="day-title">Aldea + Templo Madre</div>
+                    <div class="day-content">Penglipuran tradicional. Bosque sagrado de bambú. Pura Besakih: el "Templo Madre" a 1000m, protegido por los dioses.</div>
+                </div>
+
+                <div class="day">
+                    <div class="day-number">Día 7</div>
+                    <div class="day-title">Naturaleza Pura</div>
+                    <div class="day-content">Cascadas impresionantes. Templo del Lago (Danau Beratan). Arrozales Jatiluwih UNESCO. Paisajes que quitan el aliento.</div>
+                </div>
+
+                <div class="day">
+                    <div class="day-number">Día 8-9</div>
+                    <div class="day-title">Amed: Playa Paradisíaca</div>
+                    <div class="day-content">Virgin Beach (la más bonita de Bali). Arena volcánica. Atardeceres de película. Snorkel opcional. Relax puro.</div>
+                </div>
+
+                <div class="day">
+                    <div class="day-number">Día 10</div>
+                    <div class="day-title">Despedida + Regreso</div>
+                    <div class="day-content">Última mañana en Ubud. Compras finales. Traslado al aeropuerto transformado, con recuerdos que duran para siempre.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlights-section">
+            <h2>Lo Que Te Llevarás</h2>
+            <div class="highlights-list">
+                <div class="highlight-item">
+                    <p><strong>2 rituales de purificación</strong> en aguas sagradas ancestrales</p>
+                </div>
+                <div class="highlight-item">
+                    <p><strong>Ceremonia privada</strong> en templo secreto solo para tu grupo</p>
+                </div>
+                <div class="highlight-item">
+                    <p><strong>Masaje balinés</strong> de 60 minutos en spa tradicional</p>
+                </div>
+                <div class="highlight-item">
+                    <p><strong>Yoga + meditación</strong> en entornos sagrados</p>
+                </div>
+                <div class="highlight-item">
+                    <p><strong>Conexión profunda</strong> con 6-10 personas que buscan lo mismo que tú</p>
+                </div>
+                <div class="highlight-item">
+                    <p><strong>Guía Rosa</strong> (terapeuta Ayurveda) acompañándote 24/7</p>
+                </div>
+                <div class="highlight-item">
+                    <p><strong>Claridad de vida</strong> que dura años después de volver</p>
+                </div>
+                <div class="highlight-item">
+                    <p><strong>Amistades eternas</strong> con personas que vivirán la magia contigo</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rosa-section">
+            <h2>Conoce a Rosa</h2>
+            <p>Soy Rosa, terapeuta Ayurveda e instructora de yoga. Pero por encima de todo, soy una alma que ama acompañar a personas en su camino hacia la transformación.</p>
+            <p>He llevado grupos a Bali durante años, y cada viaje me confirma lo mismo: <strong>la magia sucede cuando te permites soltar, conectar y confiar</strong>.</p>
+            <p>En este retiro, no soy solo una guía. Soy tu compañera. Estaré contigo en cada ceremonia, cada atardecer, cada momento de claridad que descubras.</p>
+            <div class="rosa-quote">
+                "Mi propósito es simple: ayudarte a recordar quién eres cuando dejas de lado lo que el mundo espera de ti."
+            </div>
+        </div>
+
+        <div class="pricing-section">
+            <h2>Tu Inversión en Ti Mismo</h2>
+            
+            <div class="price-display">
+                <div class="price-amount">1.895€</div>
+                <div class="price-detail">10 días completos | 9 noches</div>
+                <div class="price-breakdown">BALI: TIERRA DE RITUALES | Agosto 16-25, 2026</div>
+                <div style="font-size: 18px; margin-top: 15px; font-weight: 600;">
+                    Son solo <strong>189,50€ por día</strong><br>
+                    Menos de lo que gastas en una cena de viernes al mes.
+                </div>
+            </div>
+
+            <div class="what-includes">
+                <h3>✨ INCLUIDO EN 1.895€</h3>
+                <div class="includes-list">
+                    <div class="include-item">
+                        <p><strong>9 noches</strong> en hoteles 3-4* cuidadosamente seleccionados</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Desayunos diarios</strong> incluidos</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Cena de bienvenida</strong></p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Guía local en español</strong> durante todo el itinerario</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Transporte privado</strong> mini bus acondicionado</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Traslados aeropuerto</strong> ida y vuelta (grupo)</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>2 rituales purificación</strong> en cascadas sagradas</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Ceremonia privada</strong> en templo secreto</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Masaje balinés 60min</strong> en spa tradicional</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Sala de yoga</strong> acceso completo</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Todas las entradas</strong> a templos y atracciones</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Asistencia 24/7</strong> en Bali</p>
+                    </div>
+                    <div class="include-item">
+                        <p><strong>Regalo de bienvenida</strong> especial</p>
+                    </div>
+                </div>
+                <div class="not-includes">
+                    <strong>NO INCLUYE:</strong> Vuelos internacionales • Seguro médico obligatorio • Almuerzos y cenas (excepto cena bienvenida) • Actividades personales opcionales
+                </div>
+            </div>
+
+            <div class="payment-plan">
+                <h3>🔄 Plan de Pago Flexible</h3>
+                <div class="payment-steps">
+                    <div class="payment-step">
+                        <div class="number">1</div>
+                        <p><strong>Ahora:</strong> 100€ reserva tu plaza (no reembolsable)</p>
+                    </div>
+                    <div class="payment-step">
+                        <div class="number">2</div>
+                        <p><strong>30 días:</strong> 400€ segundo pago</p>
+                    </div>
+                    <div class="payment-step">
+                        <div class="number">3</div>
+                        <p><strong>45 días antes:</strong> 1.395€ pago final</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="limited-spots">
+            ⏰ PLAZAS LIMITADAS: Solo 10 spots totales | 6 ya comprometidas | 4 QUEDAN
+        </div>
+
+        <div class="urgency-box">
+            <h3>⚠️ ESTO SE ACABA</h3>
+            <p>La fecha sale en pocas semanas (Agosto 16-25, 2026).</p>
+            <p>Este grupo es ÍNTIMO: máximo 10 personas.</p>
+            <p>6 ya tienen su plaza reservada.</p>
+            <p>Quedan 4 cupos. Si esperas, te arrepentirás.</p>
+            <div class="countdown">Las 4 plazas se agotan en DÍAS, no en meses.</div>
+        </div>
+
+        <div class="cta-section">
+            <h2>¿Estás Listo para Tu Transformación?</h2>
+            <p>No es un viaje. Es una llamada de tu alma.</p>
+            <p style="font-size: 18px; font-style: italic;">"Dicen que quién llega a Bali es porque tiene algo que aprender o sanar."<br><br>¿Lo descubrimos juntos?</p>
+            
+            <div class="cta-buttons">
+                <a href="https://calendly.com/renaceviajandoexperiencias/agenda-tu-llamada" target="_blank" class="cta-button cta-primary">
+                    📅 AGENDAR LLAMADA GRATUITA
+                </a>
+                <a href="https://wa.me/34623211438?text=Hola%20Rosa!%20Me%20interesa%20ESENCIA%20BALI%202026.%20Quiero%20saber%20m%C3%A1s%20detalles%20y%20reservar%20mi%20plaza" target="_blank" class="cta-button cta-primary">
+                    💬 WHATSAPP AHORA
+                </a>
+            </div>
+
+            <div class="contact-info">
+                <strong>📱 WhatsApp: +34 623 211 438</strong>
+                <strong>📅 Calendly: calendly.com/renaceviajandoexperiencias/agenda-tu-llamada</strong>
+                <p style="margin-top: 20px; font-size: 16px; opacity: 0.95;">
+                    Responderé en MENOS DE 2 HORAS.<br>
+                    Somos personas reales. Creemos en esto.
+                </p>
+            </div>
+        </div>
+
+        <div class="final-note">
+            <p><strong>La pregunta no es si puedes permitirte este viaje.</strong></p>
+            <p><strong>La pregunta es si puedes permitirte NO hacerlo.</strong></p>
+            <p style="margin-top: 30px;">En un año, desearás haber empezado hoy.</p>
+            <p>Bali te está llamando.</p>
+            <p><strong>¿Vas a responder?</strong></p>
+            <p style="margin-top: 30px;">Con amor, magia y gratitud,</p>
+            <p><strong>Rosa 🌴✨</strong></p>
+        </div>
+    </div>
+</body>
+</html>
